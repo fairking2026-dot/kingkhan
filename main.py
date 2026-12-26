@@ -1,7 +1,7 @@
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
 
-TOKEN = "তোমার_BOT_TOKEN_এখানে"
+TOKEN = 9294591452:AAE9uKtA-SSKXwUWJzCJApXWaTUbGoOEYL0
 
 # Main Menu
 def main_menu():
