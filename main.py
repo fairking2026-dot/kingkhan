@@ -1,9 +1,20 @@
+import os
+import threading
+from flask import Flask
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
 
-TOKEN = 9294591452:AAE9uKtA-SSKXwUWJzCJApXWaTUbGoOEYL0
+TOKEN = os.environ.get("BOT_TOKEN")
+app = Flask(__name__)
 
-# Main Menu
+@app.route('/')
+def home():
+    return "KingKhan Bot is Running!"
+
+def run_flask():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+
 def main_menu():
     keyboard = [
         [InlineKeyboardButton("💰 Balance", callback_data="balance")],
@@ -22,7 +33,6 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
-    
     if query.data == "checker":
         keyboard = [
             [InlineKeyboardButton("Visa Gift - Vanilla", url="https://www.vanillavisa.com")],
@@ -31,18 +41,4 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             [InlineKeyboardButton("Google Play - Check Balance", url="https://play.google.com/store/paymentmethods")],
             [InlineKeyboardButton("⬅️ Back to Main Menu", callback_data="back")],
         ]
-        await query.edit_message_text("Select your card to check balance 👇\nCheck on official site for safety.", reply_markup=InlineKeyboardMarkup(keyboard))
-
-    elif query.data == "back":
-        await query.edit_message_text("Welcome to KingKhan 👋\nYour Trusted Digital Store\n\nChoose an option below 👇", reply_markup=main_menu())
-    
-    elif query.data == "deposit":
-        await query.edit_message_text("Deposit - Minimum 5 USDT\nSelect Network:\nTRC20 / BEP20", reply_markup=main_menu())
-    
-    elif query.data == "withdraw":
-        await query.edit_message_text("Withdraw - Minimum 20 USDT\nSend your wallet address.", reply_markup=main_menu())
-
-app = Application.builder().token(TOKEN).build()
-app.add_handler(CommandHandler("start", start))
-app.add_handler(CallbackQueryHandler(button_handler))
-app.run_polling()
+        await query.edit_message_text("Select
