@@ -41,4 +41,4 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             [InlineKeyboardButton("Google Play - Check Balance", url="https://play.google.com/store/paymentmethods")],
             [InlineKeyboardButton("⬅️ Back to Main Menu", callback_data="back")],
         ]
-        await query.edit_message_text("Select
+        await query.edit_message_text("Select your card", reply_markup=InlineKeyboardMarkup(keyboard))
